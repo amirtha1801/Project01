@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QuickBites - Premium food delivery from the finest restaurants. Order delicious meals delivered to your doorstep.">
+  <title>QuickBites - Premium Food Delivery</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/restaurants.css">
+
+</head>
+<body>
+
+  
+
+  
+
+  <!-- Navbar -->
+  <header class="navbar-wrapper">
+    <nav class="navbar">
+      <a href="index.html" class="logo">QuickBites<span class="logo-dot"></span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="restaurants.html">Restaurants</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="#offers">Offers</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Search...">
+          <button class="search-btn nav-action-btn"><i class="fas fa-search"></i></button>
+        </div>
+        <a href="cart.html" class="nav-action-btn cart-icon-wrapper">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" style="display:none;">0</span>
+        </a>
+        <button class="btn-signin">Sign In</button>
+        <button class="btn-signup">Sign Up</button>
+        
+      </div>
+    </nav>
+  </header>
+
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" id="hero">
+    <!-- Background particles -->
+    <div class="particle-container" id="hero-particles"></div>
+
+    <!-- Ambient gold orbs -->
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+
+    <!-- Floating food elements -->
+    
+    <div class="hero-bg">
+
+    <div class="gradient-circle circle1"></div>
+    <div class="gradient-circle circle2"></div>
+    <div class="gradient-circle circle3"></div>
+
+    <div class="grid-overlay"></div>
+
+    
+    </div>
+
+    <!-- Hero Container -->
+    <div class="hero-container">
+      <!-- Hero Left (Text Side) -->
+      <div class="hero-text-side">
+        <span class="hero-tagline reveal">✦ QUICK &amp; DELICIOUS ✦</span>
+        <h1 class="hero-title shimmer-text reveal delay-100">What are you craving today?</h1>
+        <p class="hero-subtitle reveal delay-200">Discover dishes from the best restaurants near you.</p>
+
+        <!-- Hero Search Bar -->
+        <div class="hero-search-bar reveal delay-300">
+          <div class="hero-search-icon"><i class="fas fa-location-dot"></i></div>
+          <input type="text" class="hero-search-input" placeholder="Enter delivery address or restaurant...">
+          <button class="hero-search-btn glowing-btn">Find Food <i class="fas fa-arrow-right"></i></button>
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="trust-badges reveal delay-400">
+          <div class="trust-badge">
+          </div>
+        </div>
+
+        <!-- Scroll Indicator inside text side -->
+        <div class="scroll-indicator reveal delay-500">
+          <span>Scroll to explore</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+      </div>
+
+      <!-- Hero Right (Image Side) -->
+      <div class="hero-image-side reveal delay-300">
+        <div class="hero-image-wrapper">
+          <img src="./images/hero-burger.png" alt="Premium Gourmet Burger" class="hero-burger-image">
+          <div class="hero-image-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES SECTION ===== -->
+<section class="categories-section" id="categories">
+
+    <div class="section-ornament">✦</div>
+
+    <h2 class="section-title shimmer-text">
+        Explore by Category
+    </h2>
+
+    <p class="section-subtitle">
+        Whatever you're craving, we've got it.
+    </p>
+
+    <!-- START Categories Slider -->
+    <div class="categories-slider">
+
+        <!-- Left Arrow -->
+        <button class="category-arrow left">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <!-- Categories -->
+        <div class="categories-grid">
+
+            <a href="menu.html?category=Pizza" class="category-card card-3d reveal delay-100">
+                <img src="./images/pizza.png" class="category-image" alt="Pizza">
+                <span class="category-name">Pizza</span>
+            </a>
+
+            <a href="menu.html?category=Burgers" class="category-card card-3d reveal delay-200">
+                <img src="./images/burger.png" class="category-image" alt="Burger">
+                <span class="category-name">Burgers</span>
+            </a>
+
+            <a href="menu.html?category=Biryani" class="category-card card-3d reveal delay-100">
+                <img src="./images/biriyani.png" class="category-image" alt="Biryani">
+                <span class="category-name">Biryani</span>
+            </a>
+
+            <a href="menu.html?category=Sushi" class="category-card card-3d reveal delay-200">
+                <img src="./images/sushi.png" class="category-image" alt="Sushi">
+                <span class="category-name">Sushi</span>
+            </a>
+
+            <a href="menu.html?category=Desserts" class="category-card card-3d reveal delay-300">
+                <img src="./images/dessert.png" class="category-image" alt="Dessert">
+                <span class="category-name">Desserts</span>
+            </a>
+
+            <a href="menu.html?category=Icecream" class="category-card card-3d reveal delay-400">
+                <img src="./images/icecream.png" class="category-image" alt="Icecream">
+                <span class="category-name">Icecream</span>
+            </a>
+
+            <a href="menu.html?category=Pasta" class="category-card card-3d reveal delay-300">
+                <img src="./images/pasta.png" class="category-image" alt="Pasta">
+                <span class="category-name">Pasta</span>
+            </a>
+
+            <a href="menu.html?category=FastFood" class="category-card card-3d reveal delay-400">
+                <img src="./images/fastfood.png" class="category-image" alt="Fast Food">
+                <span class="category-name">Fast Food</span>
+            </a>
+
+        </div>
+
+        <!-- Right Arrow -->
+        <button class="category-arrow right">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+
+    </div>
+    <!-- END Categories Slider -->
+
+</section>
+
+  <!-- ===== RESTAURANTS SECTION ===== -->
+<section class="restaurants-section" id="restaurants">
+
+    <div class="section-ornament">✦</div>
+
+    <div class="section-header-row">
+        <div>
+            <h2 class="section-title shimmer-text">Popular Restaurants</h2>
+            <p class="section-subtitle">Hand-picked, top-rated spots in your area.</p>
+        </div>
+
+        <a href="restaurants.html" class="see-all-link">
+            See All <i class="fas fa-arrow-right"></i>
+        </a>
+    </div>
+
+    <div class="restaurants-grid">
+
+        <!-- Restaurant 1 -->
+        <a href="menu.html" class="restaurant-card">
+
+            <div class="restaurant-card-image">
+                <img src="./images/Namma spice House restaurant 1.png" alt="Namma Spice House">
+
+                <div class="image-overlay"></div>
+
+                <span class="badge-rating">⭐ 4.8</span>
+                <span class="badge-time">25 min</span>
+            </div>
+
+            <div class="restaurant-card-info">
+
+                <h3 class="restaurant-name">Namma Spice House</h3>
+
+                <p class="restaurant-cuisine">
+                    South Indian • Biryani • Meals
+                </p>
+
+                <div class="restaurant-meta">
+                    <span><i class="fas fa-utensils"></i> Pure Veg & Non Veg</span>
+                    <span><i class="fas fa-fire"></i> Bestseller</span>
+                </div>
+
+                <span class="status-badge status-open">
+                    <span class="status-dot"></span>
+                    Open Now
+                </span>
+
+            </div>
+
+        </a>
+
+        <!-- Restaurant 2 -->
+        <a href="menu.html" class="restaurant-card">
+
+            <div class="restaurant-card-image">
+                <img src="./images/Bangalore Biriyani kitchen restaurant 2.png" alt="Bangalore Biryani Kitchen">
+
+                <div class="image-overlay"></div>
+
+                <span class="badge-rating">⭐ 4.7</span>
+                <span class="badge-time">30 min</span>
+            </div>
+
+            <div class="restaurant-card-info">
+
+                <h3 class="restaurant-name">Bangalore Biryani Kitchen</h3>
+
+                <p class="restaurant-cuisine">
+                    Biryani • Kebabs • Mughlai
+                </p>
+
+                <div class="restaurant-meta">
+                    <span><i class="fas fa-drumstick-bite"></i> Chicken Special</span>
+                    <span><i class="fas fa-fire"></i> Hot Selling</span>
+                </div>
+
+                <span class="status-badge status-open">
+                    <span class="status-dot"></span>
+                    Open Now
+                </span>
+
+            </div>
+
+        </a>
+
+        <!-- Restaurant 3 -->
+        <a href="menu.html" class="restaurant-card">
+
+            <div class="restaurant-card-image">
+                <img src="./images/Royal Tandoor restaurant 3.png" alt="Royal Tandoor">
+
+                <div class="image-overlay"></div>
+
+                <span class="badge-rating">⭐ 4.9</span>
+                <span class="badge-time">35 min</span>
+            </div>
+
+            <div class="restaurant-card-info">
+
+                <h3 class="restaurant-name">Royal Tandoor</h3>
+
+                <p class="restaurant-cuisine">
+                    North Indian • Tandoori • Curry
+                </p>
+
+                <div class="restaurant-meta">
+                    <span><i class="fas fa-pepper-hot"></i> Spicy</span>
+                    <span><i class="fas fa-crown"></i> Premium</span>
+                </div>
+
+                <span class="status-badge status-open">
+                    <span class="status-dot"></span>
+                    Open Now
+                </span>
+
+            </div>
+
+        </a>
+
+        <!-- Restaurant 4 -->
+        <a href="menu.html" class="restaurant-card">
+
+            <div class="restaurant-card-image">
+                <img src="./images/urban Pizza Studio restaurant 4.png" alt="Urban Pizza Studio">
+
+                <div class="image-overlay"></div>
+
+                <span class="badge-rating">⭐ 4.6</span>
+                <span class="badge-time">20 min</span>
+            </div>
+
+            <div class="restaurant-card-info">
+
+                <h3 class="restaurant-name">Urban Pizza Studio</h3>
+
+                <p class="restaurant-cuisine">
+                    Pizza • Pasta • Italian
+                </p>
+
+                <div class="restaurant-meta">
+                    <span><i class="fas fa-pizza-slice"></i> Wood Fired</span>
+                    <span><i class="fas fa-heart"></i> Popular</span>
+                </div>
+
+                <span class="status-badge status-open">
+                    <span class="status-dot"></span>
+                    Open Now
+                </span>
+
+            </div>
+
+        </a>
+
+        <!-- Restaurant 5 -->
+        <a href="menu.html" class="restaurant-card">
+
+            <div class="restaurant-card-image">
+                <img src="./images/Smoke House GRILL restaurant 5.png" alt="Smoke House Grill">
+
+                <div class="image-overlay"></div>
+
+                <span class="badge-rating">⭐ 4.8</span>
+                <span class="badge-time">28 min</span>
+            </div>
+
+            <div class="restaurant-card-info">
+
+                <h3 class="restaurant-name">Smoke House Grill</h3>
+
+                <p class="restaurant-cuisine">
+                    BBQ • Burgers • Steak
+                </p>
+
+                <div class="restaurant-meta">
+                    <span><i class="fas fa-burger"></i> BBQ Special</span>
+                    <span><i class="fas fa-fire"></i> Trending</span>
+                </div>
+
+                <span class="status-badge status-open">
+                    <span class="status-dot"></span>
+                    Open Now
+                </span>
+
+            </div>
+
+        </a>
+
+        <!-- Restaurant 6 -->
+        <a href="menu.html" class="restaurant-card">
+
+            <div class="restaurant-card-image">
+                <img src="./images/Garden City cafe restaurant 6.png" alt="Chef's Signature">
+
+                <div class="image-overlay"></div>
+
+                <span class="badge-rating">⭐ 4.9</span>
+                <span class="badge-time">24 min</span>
+            </div>
+
+            <div class="restaurant-card-info">
+
+                <h3 class="restaurant-name">Chef's Signature</h3>
+
+                <p class="restaurant-cuisine">
+                    Multi Cuisine • Premium Dining
+                </p>
+
+                <div class="restaurant-meta">
+                    <span><i class="fas fa-star"></i> Signature Menu</span>
+                    <span><i class="fas fa-award"></i> Luxury</span>
+                </div>
+
+                <span class="status-badge status-open">
+                    <span class="status-dot"></span>
+                    Open Now
+                </span>
+
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+  <!-- ===== OFFERS SECTION ===== -->
+  <section class="offers-section" id="offers">
+    <div class="section-ornament">✦</div>
+    <h2 class="section-title shimmer-text">Exclusive Offers</h2>
+    <p class="section-subtitle">Grab deals before they're gone.</p>
+
+    <div class="offers-carousel">
+      <button class="offers-arrow offers-prev"><i class="fas fa-chevron-left"></i></button>
+      <button class="offers-arrow offers-next"><i class="fas fa-chevron-right"></i></button>
+
+      <div class="offers-track">
+        <!-- Offer 1 -->
+        <div class="offer-banner">
+          <div class="offer-content">
+            <span class="offer-label">Limited Time</span>
+            <h3 class="offer-title">50% OFF</h3>
+            <p class="offer-desc">On your first order! New users get half off on any dish from any restaurant.</p>
+            <div class="promo-code-box" data-code="FIRST50">
+              <span class="promo-code">FIRST50</span>
+              <button class="copy-code-btn" title="Copy code"><i class="fas fa-copy"></i></button>
+            </div>
+            <a href="menu.html" class="offer-order-btn glowing-btn">Order Now <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="offer-visual">
+            <img src="./images/offer 1.png " class="offer-image" alt="50% Offer">
+          </div>
+        </div>
+        <!-- Offer 2 -->
+        <div class="offer-banner">
+          <div class="offer-content">
+            <span class="offer-label">Weekend Special</span>
+            <h3 class="offer-title">Buy 1 Get 1</h3>
+            <p class="offer-desc">Double the feast! Buy any meal and get a second one absolutely free.</p>
+            <div class="promo-code-box" data-code="BOGO">
+              <span class="promo-code">BOGO</span>
+              <button class="copy-code-btn" title="Copy code"><i class="fas fa-copy"></i></button>
+            </div>
+            <a href="menu.html" class="offer-order-btn glowing-btn">Order Now <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="offer-visual">
+            <img src="./images/offer 2.png" class="offer-image" alt="Buy One Get One">
+          </div>
+        </div>
+        <!-- Offer 3 -->
+        <div class="offer-banner">
+          <div class="offer-content">
+            <span class="offer-label">Free Delivery</span>
+            <h3 class="offer-title">Free Delivery</h3>
+            <p class="offer-desc">No delivery charges on orders above ₹299. Enjoy hot food without extra cost!</p>
+            <div class="promo-code-box" data-code="FREEDEL">
+              <span class="promo-code">FREEDEL</span>
+              <button class="copy-code-btn" title="Copy code"><i class="fas fa-copy"></i></button>
+            </div>
+            <a href="menu.html" class="offer-order-btn glowing-btn">Order Now <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="offer-visual">
+            <img src="./images/offer 3.png" class="offer-image" alt="Free Delivery">
+          </div>
+        </div>
+      </div>
+
+      <div class="offers-dots">
+        <span class="offer-dot active"></span>
+        <span class="offer-dot"></span>
+        <span class="offer-dot"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="logo">QuickBites<span class="logo-dot"></span></span>
+        <p>Premium food delivery from the finest restaurants. Experience luxury dining at your doorstep.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="restaurants.html">Restaurants</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="#offers">Offers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          <div class="contact-item"><i class="fas fa-envelope"></i><span>hello@quickbites.com</span></div>
+          <div class="contact-item"><i class="fas fa-phone"></i><span>+91 98765 43210</span></div>
+          <div class="contact-item"><i class="fas fa-location-dot"></i><span>Mumbai, India</span></div>
+        </div>
+        <div class="footer-newsletter" style="margin-top: 25px;">
+          <h4>Newsletter</h4>
+          <form class="newsletter-form">
+            <input type="email" class="newsletter-input" placeholder="Your email...">
+            <button type="submit" class="btn-newsletter">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 QuickBites. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="auth-modal-overlay">
+    <div class="auth-modal">
+      <button class="modal-close"><i class="fas fa-xmark"></i></button>
+      <div class="modal-logo"><span class="logo">QuickBites</span></div>
+      <div class="modal-views">
+        <div class="modal-view login-view active">
+          <h3>Welcome Back</h3>
+          <p class="subtitle">Sign in to your account</p>
+          <form>
+            <div class="form-group"><input type="email" class="form-input" placeholder="Email address" required></div>
+            <div class="form-group"><input type="password" class="form-input" placeholder="Password" required><button type="button" class="password-toggle"><i class="fas fa-eye"></i></button></div>
+            <div class="form-options"><label class="checkbox-container"><input type="checkbox"><span class="checkmark"></span>Remember me</label><a href="#" class="forgot-password">Forgot Password?</a></div>
+            <button type="submit" class="btn-auth-submit">Sign In</button>
+          </form>
+          <div class="auth-divider">or continue with</div>
+          <div class="social-auth"><button class="social-btn"><i class="fab fa-google"></i></button><button class="social-btn"><i class="fab fa-facebook-f"></i></button><button class="social-btn"><i class="fab fa-apple"></i></button></div>
+          <p class="auth-toggle">Don't have an account? <a href="#" class="auth-toggle-link" data-action="signup">Sign Up</a></p>
+        </div>
+        <div class="modal-view signup-view">
+          <h3>Create Account</h3>
+          <p class="subtitle">Join QuickBites today</p>
+          <form>
+            <div class="form-group"><input type="text" class="form-input" placeholder="Full Name" required></div>
+            <div class="form-group"><input type="email" class="form-input" placeholder="Email address" required></div>
+            <div class="form-group"><input type="tel" class="form-input" placeholder="Phone Number"></div>
+            <div class="form-group"><input type="password" class="form-input" placeholder="Password" required><button type="button" class="password-toggle"><i class="fas fa-eye"></i></button></div>
+            <div class="form-group"><input type="password" class="form-input" placeholder="Confirm Password" required></div>
+            <button type="submit" class="btn-auth-submit">Create Account</button>
+          </form>
+          <p class="auth-toggle">Already have an account? <a href="#" class="auth-toggle-link" data-action="login">Sign In</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll to Top -->
+  <button id="scroll-to-top"><i class="fas fa-chevron-up"></i></button>
+
+  
+</body>
+</html>

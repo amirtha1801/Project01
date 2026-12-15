@@ -1,0 +1,406 @@
+/* ======================================================
+   QUICKBITES — ALL RESTAURANTS PAGE STYLES
+   Reuses tokens & classes defined in style.css / home.css
+   (--bg-primary, --glass-bg, --gold-primary, --gold-gradient,
+   .restaurant-card, .badge-rating, .badge-time, .status-badge)
+   ====================================================== */
+
+/* ── PAGE HEADER ────────────────────────────────────── */
+.page-header {
+  position: relative;
+  padding: 180px 5% 60px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(201, 168, 76, 0.08) 0%, transparent 60%),
+    var(--bg-primary);
+  text-align: center;
+}
+
+.page-header-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+
+    background:
+        radial-gradient(circle at 50% 15%,
+        rgba(212,175,55,.14) 0%,
+        rgba(212,175,55,.05) 30%,
+        transparent 70%);
+
+    opacity:1;
+}
+.page-header-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.breadcrumb {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.breadcrumb a {
+  color: var(--text-secondary);
+}
+
+.breadcrumb a:hover {
+  color: var(--gold-primary);
+}
+
+.breadcrumb-sep {
+  color: var(--text-muted);
+}
+
+.breadcrumb-current {
+  color: var(--gold-primary);
+}
+
+.page-title {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 14px;
+}
+
+.page-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  margin: 0 0 34px;
+}
+
+/* Glass search bar — same recipe as .hero-search-bar */
+.page-search-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 560px;
+  height: 58px;
+  margin: 0 auto;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  padding: 4px 4px 4px 22px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: var(--transition-smooth);
+}
+
+.page-search-bar:focus-within {
+  border-color: var(--gold-primary);
+  box-shadow: var(--gold-glow);
+}
+
+.page-search-icon {
+  color: var(--gold-primary);
+  font-size: 1rem;
+  margin-right: 12px;
+}
+
+.page-search-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  height: 100%;
+}
+
+.page-search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.page-search-btn {
+  flex-shrink: 0;
+  height: 48px;
+  padding: 0 30px;
+  border: none;
+  border-radius: 50px;
+  background: var(--gold-gradient);
+  color: #050505;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.page-search-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--gold-glow-strong);
+}
+
+/* ── FILTER BAR ─────────────────────────────────────── */
+.filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 18px 5%;
+  background: rgba(5, 5, 5, 0.85);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.filter-chips {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.filter-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip {
+  flex-shrink: 0;
+  padding: 10px 22px;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  white-space: nowrap;
+}
+
+.filter-chip:hover {
+  color: var(--gold-primary);
+  border-color: var(--gold-primary);
+}
+
+.filter-chip.active {
+  background: var(--gold-gradient);
+  color: #050505;
+  border-color: transparent;
+  box-shadow: var(--gold-glow);
+}
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.sort-select {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  padding: 10px 18px;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.sort-select:hover,
+.sort-select:focus {
+  border-color: var(--gold-primary);
+  box-shadow: var(--gold-glow);
+}
+
+.toggle-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.toggle-switch input {
+  display: none;
+}
+
+.toggle-slider {
+  width: 40px;
+  height: 22px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  position: relative;
+  transition: var(--transition-smooth);
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: var(--transition-smooth);
+}
+
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--gold-gradient);
+  border-color: transparent;
+  box-shadow: var(--gold-glow);
+}
+
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(18px);
+  background: #050505;
+}
+
+.toggle-label {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.clear-all-btn {
+  background: transparent;
+  border: 1px solid var(--glass-border);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.clear-all-btn:hover {
+  color: var(--gold-primary);
+  border-color: var(--gold-primary);
+}
+
+/* ── RESTAURANT GRID (full page) ───────────────────── */
+.restaurant-page-section {
+  padding: 60px 5% 40px;
+  background: var(--bg-primary);
+}
+
+.restaurant-page-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+}
+/* .restaurant-card, .restaurant-card-image, .badge-rating,
+   .badge-time, .restaurant-name, .restaurant-cuisine,
+   .restaurant-meta, .status-badge already fully styled
+   in home.css — reused here as-is for visual consistency */
+
+/* ── LOAD MORE ──────────────────────────────────────── */
+.load-more-container {
+  display: flex;
+  justify-content: center;
+  padding: 50px 0 100px;
+}
+
+.btn-load-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;
+  border-radius: 50px;
+  background: transparent;
+  border: 1px solid var(--gold-primary);
+  color: var(--gold-primary);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.btn-load-more:hover {
+  background: var(--gold-gradient);
+  color: #050505;
+  box-shadow: var(--gold-glow-strong);
+  transform: translateY(-2px);
+}
+
+/* ── RESPONSIVE ─────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .restaurant-page-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .restaurant-page-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+
+  .filter-bar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filter-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-header {
+    padding: 140px 5% 40px;
+  }
+
+  .page-title {
+    font-size: 2.2rem;
+  }
+
+  .page-search-bar {
+    flex-direction: column;
+    height: auto;
+    padding: 12px;
+    border-radius: 20px;
+    gap: 10px;
+  }
+
+  .page-search-icon {
+    display: none;
+  }
+
+  .page-search-input {
+    width: 100%;
+    text-align: center;
+    height: 40px;
+  }
+
+  .page-search-btn {
+    width: 100%;
+  }
+
+  .restaurant-page-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}

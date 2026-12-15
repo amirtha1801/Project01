@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart — QuickBites | Premium Food Delivery</title>
+    <meta name="description" content="Review your QuickBites cart. Manage items, apply promo codes, and proceed to checkout for premium food delivery.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loader-content">
+            <div class="loader-logo">QuickBites</div>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div id="custom-cursor-dot"></div>
+    <div id="custom-cursor-ring"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span class="logo-icon"><i class="fas fa-utensils"></i></span>
+                <span class="logo-text">Quick<span class="logo-highlight">Bites</span></span>
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="restaurants.html" class="nav-link">Restaurants</a>
+                <a href="menu.html" class="nav-link">Menu</a>
+                <a href="index.html#offers" class="nav-link">Offers</a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="search-container">
+                    <button class="search-toggle" id="search-toggle" aria-label="Search">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <div class="search-overlay" id="search-overlay">
+                        <div class="search-box">
+                            <i class="fas fa-search search-icon"></i>
+                            <input type="text" class="search-input" id="search-input" placeholder="Search dishes, restaurants...">
+                            <button class="search-close" id="search-close"><i class="fas fa-times"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="cart.html" class="cart-icon" id="cart-icon" aria-label="Cart">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                </a>
+
+                <button class="btn-signin" id="btn-signin">
+                    <i class="fas fa-user"></i>
+                    <span>Sign In</span>
+                </button>
+
+                <button class="menu-toggle" id="menu-toggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="mobile-drawer">
+        <div class="drawer-overlay"></div>
+        <div class="drawer-content">
+            <div class="drawer-header">
+                <span class="logo-text">Quick<span class="logo-highlight">Bites</span></span>
+                <button class="drawer-close" id="drawer-close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="drawer-links">
+                <a href="index.html" class="drawer-link"><i class="fas fa-home"></i> Home</a>
+                <a href="restaurants.html" class="drawer-link"><i class="fas fa-store"></i> Restaurants</a>
+                <a href="menu.html" class="drawer-link"><i class="fas fa-bowl-food"></i> Menu</a>
+                <a href="index.html#offers" class="drawer-link"><i class="fas fa-percent"></i> Offers</a>
+                <a href="cart.html" class="drawer-link"><i class="fas fa-shopping-bag"></i> Cart</a>
+            </div>
+            <div class="drawer-footer">
+                <button class="btn-signin-drawer" id="btn-signin-drawer">
+                    <i class="fas fa-user"></i> Sign In / Sign Up
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal-overlay" class="auth-modal-overlay">
+        <div class="auth-modal">
+            <button class="auth-close" id="auth-close"><i class="fas fa-times"></i></button>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Login</button>
+                <button class="auth-tab" data-tab="signup">Sign Up</button>
+            </div>
+            <div class="auth-form-container">
+                <!-- Login Form -->
+                <form class="auth-form active" id="login-form" data-form="login">
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="login-email" placeholder="you@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="login-password" placeholder="Enter your password" required>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot Password?</a>
+                    </div>
+                    <button type="submit" class="btn-auth-submit glowing-btn">Login</button>
+                    <div class="auth-divider"><span>or continue with</span></div>
+                    <div class="social-auth">
+                        <button type="button" class="btn-social"><i class="fab fa-google"></i></button>
+                        <button type="button" class="btn-social"><i class="fab fa-facebook-f"></i></button>
+                        <button type="button" class="btn-social"><i class="fab fa-apple"></i></button>
+                    </div>
+                </form>
+                <!-- Signup Form -->
+                <form class="auth-form" id="signup-form" data-form="signup">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="signup-name" placeholder="John Doe" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="signup-email" placeholder="you@example.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-phone">Phone Number</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-phone"></i>
+                            <input type="tel" id="signup-phone" placeholder="+1 234 567 890" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="signup-password" placeholder="Min 8 characters" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-auth-submit glowing-btn">Create Account</button>
+                    <div class="auth-divider"><span>or continue with</span></div>
+                    <div class="social-auth">
+                        <button type="button" class="btn-social"><i class="fab fa-google"></i></button>
+                        <button type="button" class="btn-social"><i class="fab fa-facebook-f"></i></button>
+                        <button type="button" class="btn-social"><i class="fab fa-apple"></i></button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="cart-page" style="padding-top: 120px;">
+
+        <!-- Cart Header -->
+        <div class="cart-header reveal">
+            <h1 class="shimmer-text" style="font-family: var(--font-heading); font-size: 2.6rem;">Your Cart</h1>
+            <p class="cart-subtitle">Review your items and proceed to checkout</p>
+            <p class="cart-restaurant" id="cart-restaurant"></p>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div class="cart-items-wrapper" id="cart-items-wrapper">
+            <div class="cart-items" id="cart-items">
+                <!-- JS renders cart items here -->
+            </div>
+
+            <!-- Add More -->
+            <a href="menu.html" class="add-more reveal">
+                <i class="fas fa-plus-circle"></i>
+                <span>Add more items</span>
+            </a>
+
+            <!-- Coupon Section -->
+            <div class="coupon-section reveal">
+                <div class="coupon-header">
+                    <i class="fas fa-tag"></i>
+                    <span>Have a promo code?</span>
+                </div>
+                <div class="coupon-form">
+                    <input type="text" class="coupon-input" id="coupon-input" placeholder="ENTER CODE" autocomplete="off">
+                    <button class="btn-apply" id="apply-coupon">Apply</button>
+                </div>
+                <div class="coupon-message" id="coupon-message"></div>
+            </div>
+
+            <!-- Bill Summary -->
+            <div class="bill-summary reveal" id="bill-summary">
+                <h3 style="font-family: var(--font-heading); font-size: 1.3rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-receipt" style="color: var(--gold-primary);"></i> Bill Summary
+                </h3>
+                <div class="bill-row">
+                    <span class="bill-label">Item Total</span>
+                    <span class="bill-value" id="bill-subtotal">₹0</span>
+                </div>
+                <div class="bill-row">
+                    <span class="bill-label">Delivery Fee</span>
+                    <span class="bill-value" id="bill-delivery">₹0</span>
+                </div>
+                <div class="bill-row">
+                    <span class="bill-label">Taxes &amp; Charges</span>
+                    <span class="bill-value" id="bill-taxes">₹0</span>
+                </div>
+                <div class="bill-row discount" id="bill-discount-row" style="display: none;">
+                    <span class="bill-label"><i class="fas fa-percent"></i> Discount</span>
+                    <span class="bill-value" id="bill-discount">-₹0</span>
+                </div>
+                <div class="bill-row total">
+                    <span class="bill-label">Grand Total</span>
+                    <span class="bill-value" id="bill-grand-total">₹0</span>
+                </div>
+            </div>
+
+            <!-- Cart Actions -->
+            <div class="cart-actions reveal">
+                <a href="checkout.html" class="btn-checkout glowing-btn">
+                    Proceed to Checkout <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="menu.html" class="btn-continue">
+                    <i class="fas fa-arrow-left"></i> Continue Browsing
+                </a>
+            </div>
+        </div>
+
+        <!-- Empty Cart State -->
+        <div class="empty-cart" id="empty-cart" style="display: none;">
+            <div class="empty-cart-icon">🍽️</div>
+            <h2>Your cart is empty</h2>
+            <p>Looks like you haven't added any items yet. Explore our menu and discover something delicious!</p>
+            <a href="menu.html" class="btn-browse glowing-btn">
+                Browse Menu <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-col footer-brand">
+                    <a href="index.html" class="footer-logo">
+                        Quick<span class="logo-highlight">Bites</span>
+                    </a>
+                    <p class="footer-about">Premium food delivery crafted for the discerning palate. Experience culinary excellence delivered to your doorstep.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="restaurants.html">Restaurants</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="index.html#offers">Offers</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <!-- Support -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Safety</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Partner with Us</a></li>
+                    </ul>
+                </div>
+                <!-- Contact -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Contact Us</h4>
+                    <ul class="footer-contact">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Gourmet Street, Food City</li>
+                        <li><i class="fas fa-phone"></i> +1 (234) 567-8900</li>
+                        <li><i class="fas fa-envelope"></i> hello@quickbites.com</li>
+                    </ul>
+                    <div class="footer-newsletter">
+                        <p>Subscribe to our newsletter</p>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Your email" class="newsletter-input">
+                            <button class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 QuickBites. All rights reserved. Crafted with <i class="fas fa-heart" style="color: var(--gold-primary);"></i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button id="scroll-to-top" class="scroll-to-top" aria-label="Scroll to top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/cart-page.js"></script>
+</body>
+</html>

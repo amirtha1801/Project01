@@ -1,0 +1,1494 @@
+/* ==========================================
+   MENU PAGE ONLY
+   ========================================== */
+
+body{
+    background:#070707;
+    color:#fff;
+    font-family:'Poppins',sans-serif;
+}
+
+/* ==========================
+   HERO
+========================== */
+
+.restaurant-banner{
+
+    position:relative;
+    width:100%;
+    height:520px;
+    overflow:hidden;
+
+}
+
+.banner-bg{
+
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+
+    filter:
+        brightness(.75)
+        saturate(1.2);
+
+    transform:scale(1.05);
+
+}
+
+.banner-overlay{
+
+    position:absolute;
+    inset:0;
+
+    background:
+    linear-gradient(
+        rgba(0,0,0,.15),
+        rgba(0,0,0,.55),
+        rgba(0,0,0,.92)
+    );
+
+}
+
+.banner-content{
+
+    position:relative;
+    z-index:2;
+
+    max-width:1400px;
+
+    height:100%;
+
+    margin:auto;
+
+    display:flex;
+
+    align-items:flex-end;
+
+    padding:0 70px 60px;
+
+}
+
+/* ==========================
+   RESTAURANT DETAILS
+========================== */
+
+.restaurant-details{
+
+    max-width:780px;
+
+}
+
+.restaurant-tag{
+
+    display:inline-block;
+
+    padding:8px 22px;
+
+    border-radius:30px;
+
+    background:#d4af37;
+
+    color:#000;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    margin-bottom:20px;
+
+}
+
+.banner-name{
+
+    font-size:70px;
+
+    font-weight:700;
+
+    font-family:'Playfair Display',serif;
+
+    color:#fff;
+
+    line-height:1.1;
+
+    margin-bottom:18px;
+
+    text-shadow:
+        0 8px 30px rgba(0,0,0,.5);
+
+}
+
+.banner-desc{
+
+    font-size:18px;
+
+    color:#e6e6e6;
+
+    line-height:1.8;
+
+    max-width:760px;
+
+    margin-bottom:35px;
+
+}
+
+/* ==========================
+   META
+========================== */
+
+.banner-meta{
+
+    display:flex;
+
+    gap:18px;
+
+    flex-wrap:wrap;
+
+}
+
+.banner-meta span{
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    padding:13px 24px;
+
+    border-radius:50px;
+
+    font-size:15px;
+
+    color:#fff;
+
+}
+
+/* ==========================
+   CATEGORY BAR
+========================== */
+
+.category-tabs{
+
+    position:sticky;
+
+    top:92px;
+
+    z-index:999;
+
+    display:flex;
+
+    gap:14px;
+
+    overflow-x:auto;
+
+    padding:18px 45px;
+
+    background:#080808;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+    scrollbar-width:none;
+
+}
+
+.category-tabs::-webkit-scrollbar{
+
+    display:none;
+
+}
+
+.category-tab{
+
+    flex:none;
+
+    padding:12px 26px;
+
+    border-radius:40px;
+
+    background:#141414;
+
+    color:#bbb;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    cursor:pointer;
+
+    transition:.35s;
+
+    font-weight:600;
+
+}
+
+.category-tab:hover{
+
+    color:#d4af37;
+
+    border-color:#d4af37;
+
+}
+
+.category-tab.active{
+
+    background:#d4af37;
+
+    color:#000;
+
+    border-color:#d4af37;
+
+}
+
+/* ==========================
+   PAGE CONTAINER
+========================== */
+
+.menu-section{
+
+    max-width:1450px;
+
+    margin:auto;
+
+    padding:45px;
+
+}
+
+.menu-grid{
+
+    display:grid;
+
+    grid-template-columns:
+
+        repeat(2,1fr);
+
+    gap:28px;
+
+}
+/* ==========================================
+   PREMIUM MENU CARDS
+========================================== */
+
+.menu-card{
+
+    position:relative;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:24px;
+
+    padding:22px;
+
+    border-radius:26px;
+
+    background:linear-gradient(
+        145deg,
+        #151515,
+        #0d0d0d
+    );
+
+    border:1px solid rgba(255,255,255,.06);
+
+    overflow:hidden;
+
+    transition:.45s;
+
+}
+
+.menu-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:linear-gradient(
+        120deg,
+        transparent,
+        rgba(212,175,55,.08),
+        transparent
+    );
+
+    opacity:0;
+
+    transition:.5s;
+
+}
+
+.menu-card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:#d4af37;
+
+    box-shadow:
+        0 25px 50px rgba(0,0,0,.45),
+        0 0 35px rgba(212,175,55,.18);
+
+}
+
+.menu-card:hover::before{
+
+    opacity:1;
+
+}
+
+
+/* ==========================
+   IMAGE
+========================== */
+
+.menu-card-image{
+
+    position:relative;
+
+    width:185px;
+
+    height:185px;
+
+    flex-shrink:0;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+}
+
+.menu-card-image img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:.5s;
+
+}
+
+.menu-card:hover img{
+
+    transform:scale(1.08);
+
+}
+
+/* ==========================
+   OFFER BADGE
+========================== */
+
+.offer-badge{
+
+    position:absolute;
+
+    top:12px;
+
+    left:12px;
+
+    background:#ff4d4d;
+
+    color:white;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    padding:6px 12px;
+
+    border-radius:30px;
+
+    box-shadow:0 10px 25px rgba(255,0,0,.35);
+
+}
+
+/* ==========================
+   BESTSELLER
+========================== */
+
+.popular-badge{
+
+    position:absolute;
+
+    bottom:12px;
+
+    left:12px;
+
+    background:#d4af37;
+
+    color:#000;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    padding:6px 14px;
+
+    border-radius:25px;
+
+}
+
+/* ==========================
+   HEART
+========================== */
+
+.favorite-btn{
+
+    position:absolute;
+
+    top:18px;
+
+    right:18px;
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.06);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    color:white;
+
+    transition:.35s;
+
+    cursor:pointer;
+
+}
+
+.favorite-btn:hover{
+
+    background:#ff4d4d;
+
+    color:white;
+
+}
+
+/* ==========================
+   CONTENT
+========================== */
+
+.menu-card-content{
+
+    flex:1;
+
+}
+
+.menu-item-name{
+
+    font-size:28px;
+
+    font-weight:700;
+
+    color:white;
+
+    margin-bottom:10px;
+
+}
+
+.menu-item-desc{
+
+    color:#bfbfbf;
+
+    line-height:1.7;
+
+    margin-bottom:18px;
+
+}
+
+/* ==========================
+   TAGS
+========================== */
+
+.dietary-tags{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-bottom:18px;
+
+    flex-wrap:wrap;
+
+}
+
+.dietary-tag{
+
+    padding:7px 15px;
+
+    border-radius:30px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+.dietary-tag.veg{
+
+    background:rgba(0,180,70,.15);
+
+    color:#00d84c;
+
+}
+
+.dietary-tag.non-veg{
+
+    background:rgba(255,80,80,.12);
+
+    color:#ff6b6b;
+
+}
+
+.dietary-tag.spicy{
+
+    background:rgba(255,140,0,.15);
+
+    color:#ff9d00;
+
+}
+
+.dietary-tag.bestseller{
+
+    background:rgba(212,175,55,.15);
+
+    color:#d4af37;
+
+}
+
+/* ==========================
+   RATING
+========================== */
+
+.menu-rating{
+
+    color:#ffd54f;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    margin-bottom:18px;
+
+}
+
+/* ==========================
+   PRICE
+========================== */
+
+.menu-card-bottom{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+.menu-item-price{
+
+    font-size:32px;
+
+    font-weight:700;
+
+    color:#d4af37;
+
+}
+
+.original-price{
+
+    margin-left:10px;
+
+    color:#777;
+
+    font-size:16px;
+
+    text-decoration:line-through;
+
+}
+
+/* ==========================
+   BUTTON
+========================== */
+
+.btn-add{
+
+    padding:13px 28px;
+
+    border-radius:50px;
+
+    background:#d4af37;
+
+    color:#000;
+
+    font-size:15px;
+
+    font-weight:700;
+
+    transition:.35s;
+
+}
+
+.btn-add:hover{
+
+    transform:scale(1.06);
+
+    box-shadow:
+
+    0 15px 30px rgba(212,175,55,.35);
+
+}
+
+/* ==========================
+   QUANTITY
+========================== */
+
+.quantity-selector{
+
+    display:flex;
+
+    align-items:center;
+
+    border-radius:40px;
+
+    overflow:hidden;
+
+    border:1px solid rgba(212,175,55,.4);
+
+}
+
+.qty-btn{
+
+    width:42px;
+
+    height:42px;
+
+    background:#151515;
+
+    color:#d4af37;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+}
+
+.qty-value{
+
+    width:42px;
+
+    text-align:center;
+
+    font-weight:700;
+
+    color:white;
+
+}
+/* ==========================================
+   STICKY CART BAR
+========================================== */
+
+.sticky-cart-bar{
+
+    position:fixed;
+
+    left:50%;
+
+    bottom:25px;
+
+    transform:translateX(-50%) translateY(140px);
+
+    width:92%;
+
+    max-width:1000px;
+
+    background:rgba(15,15,15,.95);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(212,175,55,.25);
+
+    border-radius:22px;
+
+    padding:18px 28px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    z-index:9999;
+
+    transition:.45s;
+
+    box-shadow:
+        0 20px 50px rgba(0,0,0,.45);
+
+}
+
+.sticky-cart-bar.visible{
+
+    transform:translateX(-50%) translateY(0);
+
+}
+
+.cart-bar-info{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    font-size:18px;
+
+    color:white;
+
+}
+
+.cart-bar-total{
+
+    color:#d4af37;
+
+    font-weight:700;
+
+}
+
+.btn-view-cart{
+
+    padding:14px 28px;
+
+    border-radius:40px;
+
+    background:#d4af37;
+
+    color:#000;
+
+    font-weight:700;
+
+    transition:.35s;
+
+}
+
+.btn-view-cart:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+        0 15px 35px rgba(212,175,55,.35);
+
+}
+
+/* ==========================================
+   CARD ENTRANCE
+========================================== */
+
+.menu-card{
+
+    animation:cardAppear .7s ease forwards;
+
+    opacity:0;
+
+}
+
+.menu-card:nth-child(1){animation-delay:.1s;}
+.menu-card:nth-child(2){animation-delay:.2s;}
+.menu-card:nth-child(3){animation-delay:.3s;}
+.menu-card:nth-child(4){animation-delay:.4s;}
+.menu-card:nth-child(5){animation-delay:.5s;}
+.menu-card:nth-child(6){animation-delay:.6s;}
+
+@keyframes cardAppear{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ==========================================
+   CATEGORY HOVER
+========================================== */
+
+.category-tab{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.category-tab::before{
+
+content:"";
+
+position:absolute;
+
+left:-100%;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.2),
+transparent);
+
+transition:.6s;
+
+}
+
+.category-tab:hover::before{
+
+left:120%;
+
+}
+
+/* ==========================================
+   IMAGE SHADOW
+========================================== */
+
+.menu-card-image::after{
+
+content:"";
+
+position:absolute;
+
+left:0;
+
+bottom:0;
+
+width:100%;
+
+height:45%;
+
+background:
+
+linear-gradient(
+
+transparent,
+
+rgba(0,0,0,.55)
+
+);
+
+}
+
+/* ==========================================
+   EMPTY STATE
+========================================== */
+
+.menu-empty-state{
+
+grid-column:1/-1;
+
+text-align:center;
+
+padding:100px 20px;
+
+}
+
+.menu-empty-state h2{
+
+font-size:36px;
+
+margin-bottom:15px;
+
+}
+
+.menu-empty-state p{
+
+color:#aaa;
+
+font-size:17px;
+
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:1200px){
+
+.menu-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.banner-name{
+
+font-size:56px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.restaurant-banner{
+
+height:430px;
+
+}
+
+.banner-content{
+
+padding:30px;
+
+align-items:flex-end;
+
+}
+
+.banner-name{
+
+font-size:38px;
+
+}
+
+.banner-desc{
+
+font-size:15px;
+
+}
+
+.banner-meta{
+
+gap:10px;
+
+}
+
+.banner-meta span{
+
+font-size:13px;
+
+padding:10px 18px;
+
+}
+
+.menu-card{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+}
+
+.menu-card-image{
+
+width:100%;
+
+height:240px;
+
+}
+
+.menu-card-content{
+
+width:100%;
+
+}
+
+.menu-card-bottom{
+
+margin-top:15px;
+
+}
+
+.sticky-cart-bar{
+
+flex-direction:column;
+
+gap:15px;
+
+padding:20px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.menu-section{
+
+padding:20px;
+
+}
+
+.category-tabs{
+
+padding:15px;
+
+}
+
+.banner-name{
+
+font-size:30px;
+
+}
+
+.banner-desc{
+
+display:none;
+
+}
+
+.menu-item-name{
+
+font-size:22px;
+
+}
+
+.menu-item-price{
+
+font-size:28px;
+
+}
+
+.btn-add{
+
+width:100%;
+
+text-align:center;
+
+}
+
+}
+/* ==========================================
+   LUXURY GLOW EFFECTS
+========================================== */
+
+/* Gold glow on restaurant title */
+.banner-name{
+
+    background:linear-gradient(
+        90deg,
+        #ffffff,
+        #ffe9a3,
+        #ffffff
+    );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    animation:titleGlow 4s linear infinite;
+
+}
+
+@keyframes titleGlow{
+
+0%{
+
+background-position:-250px;
+
+}
+
+100%{
+
+background-position:250px;
+
+}
+
+}
+
+/* ==========================================
+   HERO IMAGE FLOAT
+========================================== */
+
+.banner-bg{
+
+    animation:heroZoom 18s linear infinite alternate;
+
+}
+
+@keyframes heroZoom{
+
+0%{
+
+transform:scale(1.03);
+
+}
+
+100%{
+
+transform:scale(1.12);
+
+}
+
+}
+
+/* ==========================================
+   MENU CARD GOLD BORDER
+========================================== */
+
+.menu-card{
+
+    position:relative;
+
+}
+
+.menu-card::after{
+
+content:"";
+
+position:absolute;
+
+inset:0;
+
+border-radius:26px;
+
+padding:1px;
+
+background:linear-gradient(
+
+135deg,
+
+transparent,
+
+rgba(212,175,55,.5),
+
+transparent
+
+);
+
+-webkit-mask:
+
+linear-gradient(#fff 0 0) content-box,
+
+linear-gradient(#fff 0 0);
+
+-webkit-mask-composite:xor;
+
+mask-composite:exclude;
+
+opacity:0;
+
+transition:.4s;
+
+}
+
+.menu-card:hover::after{
+
+opacity:1;
+
+}
+
+/* ==========================================
+   FOOD IMAGE SHINE
+========================================== */
+
+.menu-card-image::before{
+
+content:"";
+
+position:absolute;
+
+top:-120%;
+
+left:-60%;
+
+width:50%;
+
+height:260%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.35),
+
+transparent
+
+);
+
+transform:rotate(25deg);
+
+transition:.7s;
+
+z-index:2;
+
+}
+
+.menu-card:hover .menu-card-image::before{
+
+left:140%;
+
+}
+
+/* ==========================================
+   PRICE GLOW
+========================================== */
+
+.menu-item-price{
+
+text-shadow:
+
+0 0 10px rgba(212,175,55,.35);
+
+}
+
+/* ==========================================
+   BUTTON EFFECT
+========================================== */
+
+.btn-add{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.btn-add::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-120%;
+
+width:120%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.45),
+
+transparent
+
+);
+
+transition:.6s;
+
+}
+
+.btn-add:hover::before{
+
+left:130%;
+
+}
+
+/* ==========================================
+   CATEGORY ACTIVE GLOW
+========================================== */
+
+.category-tab.active{
+
+box-shadow:
+
+0 0 18px rgba(212,175,55,.4);
+
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+.menu-grid::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+.menu-grid::-webkit-scrollbar-thumb{
+
+background:#d4af37;
+
+border-radius:50px;
+
+}
+
+/* ==========================================
+   FOOTER IMPROVEMENT
+========================================== */
+
+.footer{
+
+margin-top:100px;
+
+border-top:1px solid rgba(212,175,55,.12);
+
+background:#050505;
+
+}
+
+/* ==========================================
+   PAGE FADE
+========================================== */
+
+main{
+
+animation:pageFade .8s ease;
+
+}
+
+@keyframes pageFade{
+
+from{
+
+opacity:0;
+
+transform:translateY(25px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ==========================================
+   HOVER LIFT
+========================================== */
+
+.banner-meta span,
+
+.category-tab,
+
+.btn-add,
+
+.btn-view-cart{
+
+transition:.35s;
+
+}
+
+.banner-meta span:hover{
+
+transform:translateY(-3px);
+
+border-color:#d4af37;
+
+}
+
+/* ==========================================
+   GOLD SELECTION
+========================================== */
+
+::selection{
+
+background:#d4af37;
+
+color:black;
+
+}
+
+/* ==========================================
+   PREMIUM BACKGROUND
+========================================== */
+
+body{
+
+background:
+
+radial-gradient(circle at top,#171717 0%,#070707 45%,#030303 100%);
+
+}
+/* ==========================================
+   TOAST
+========================================== */
+
+
+.toast{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:30px;
+
+    background:#d4af37;
+
+    color:#111;
+
+    font-weight:700;
+
+    padding:15px 28px;
+
+    border-radius:15px;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.35);
+
+    transform:translateY(120px);
+
+    opacity:0;
+
+    transition:.4s;
+
+    z-index:99999;
+
+}
+
+.toast.show{
+
+    transform:translateY(0);
+
+    opacity:1;
+
+}
+/* ===============================
+   Fade Animation
+=============================== */
+
+.menu-grid.fade-out{
+
+    opacity:0;
+
+    transform:translateY(15px);
+
+    transition:.25s;
+
+}
+
+.menu-grid.fade-in{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+    transition:.3s;
+
+}

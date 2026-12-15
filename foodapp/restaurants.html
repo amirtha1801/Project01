@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore QuickBites' curated selection of premium restaurants. Find your new favorite spot for delivery.">
+  <title>All Restaurants — QuickBites | Premium Food Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/restaurants.css">
+</head>
+<body>
+
+  <!-- ===== NAVBAR (same as homepage) ===== -->
+  <header class="navbar-wrapper">
+    <nav class="navbar">
+      <a href="index.html" class="logo">QuickBites<span class="logo-dot"></span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="restaurants.html" class="active">Restaurants</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="#offers">Offers</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Search...">
+          <button class="search-btn nav-action-btn"><i class="fas fa-search"></i></button>
+        </div>
+        <a href="cart.html" class="nav-action-btn cart-icon-wrapper">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge">0</span>
+        </a>
+        <a href="login.jsp" class="btn-signin">Sign In</a>
+        <a href="signup.jsp" class="btn-signup">Sign Up</a>
+        <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===== PAGE HEADER ===== -->
+  <section class="page-header">
+    <div class="page-header-bg"></div>
+    <div class="floating-particles">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+    <div class="page-header-inner">
+      <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span class="breadcrumb-sep">/</span>
+        <span class="breadcrumb-current">Restaurants</span>
+      </div>
+      <h1 class="page-title shimmer-text">All Restaurants</h1>
+      <p class="page-subtitle">Find your new favorite spot.</p>
+
+      <div class="page-search-bar">
+        <span class="page-search-icon"><i class="fas fa-search"></i></span>
+        <input type="text" class="page-search-input" placeholder="Search restaurants or cuisines...">
+        <button class="page-search-btn">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FILTER BAR (static / decorative) ===== -->
+  <div class="filter-bar">
+    <div class="filter-chips">
+      <button class="filter-chip active">All</button>
+      <button class="filter-chip">Indian</button>
+      <button class="filter-chip">Chinese</button>
+      <button class="filter-chip">Italian</button>
+      <button class="filter-chip">Japanese</button>
+      <button class="filter-chip">Fast Food</button>
+      <button class="filter-chip">Desserts</button>
+    </div>
+    <div class="filter-actions">
+      <div class="sort-dropdown">
+        <select class="sort-select">
+          <option>Sort By</option>
+          <option>Rating</option>
+          <option>Delivery Time</option>
+          <option>Name A-Z</option>
+        </select>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox">
+        <span class="toggle-slider"></span>
+        <span class="toggle-label">Open Now</span>
+      </label>
+      <button class="clear-all-btn">Clear All</button>
+    </div>
+  </div>
+
+  <!-- ===== RESTAURANT GRID ===== -->
+  <main class="restaurant-page-section">
+    <div class="restaurant-page-grid">
+
+      <a href="menu.html" class="restaurant-card">
+        <div class="restaurant-card-image">
+          <img src="./images/Royal Spice Kitchen.png" alt="Royal Spice Kitchen">
+          <div class="image-overlay"></div>
+          <span class="badge-rating"><i class="fas fa-star"></i> 4.8</span>
+          <span class="badge-time"><i class="fas fa-clock"></i> 25 min</span>
+        </div>
+        <div class="restaurant-card-info">
+          <h3 class="restaurant-name">Royal Spice Kitchen</h3>
+          <p class="restaurant-cuisine">Indian • Biryani • Mughlai</p>
+          <div class="restaurant-meta">
+            <span>₹600 for two</span>
+            <span>2.1 km</span>
+          </div>
+          <span class="status-badge status-open"><span class="status-dot"></span> Open</span>
+        </div>
+      </a>
+
+      <a href="menu.html" class="restaurant-card">
+        <div class="restaurant-card-image">
+          <img src="./images/Napoli Pizzeria.png" alt="Napoli Pizzeria">
+          <div class="image-overlay"></div>
+          <span class="badge-rating"><i class="fas fa-star"></i> 4.6</span>
+          <span class="badge-time"><i class="fas fa-clock"></i> 30 min</span>
+        </div>
+        <div class="restaurant-card-info">
+          <h3 class="restaurant-name">Napoli Pizzeria</h3>
+          <p class="restaurant-cuisine">Italian • Pizza • Pasta</p>
+          <div class="restaurant-meta">
+            <span>₹450 for two</span>
+            <span>3.4 km</span>
+          </div>
+          <span class="status-badge status-open"><span class="status-dot"></span> Open</span>
+        </div>
+      </a>
+
+      <a href="menu.html" class="restaurant-card">
+        <div class="restaurant-card-image">
+          <img src="./images/Dragon Bowl.png" alt="Golden Dragon">
+          <div class="image-overlay"></div>
+          <span class="badge-rating"><i class="fas fa-star"></i> 4.5</span>
+          <span class="badge-time"><i class="fas fa-clock"></i> 35 min</span>
+        </div>
+        <div class="restaurant-card-info">
+          <h3 class="restaurant-name">Golden Dragon</h3>
+          <p class="restaurant-cuisine">Chinese • Noodles • Dim Sum</p>
+          <div class="restaurant-meta">
+            <span>₹500 for two</span>
+            <span>4.0 km</span>
+          </div>
+          <span class="status-badge status-closed"><span class="status-dot"></span> Closed</span>
+        </div>
+      </a>
+
+      <a href="menu.html" class="restaurant-card">
+        <div class="restaurant-card-image">
+          <img src="./images/Tandoori Palace.png" alt="Sakura Sushi Bar">
+          <div class="image-overlay"></div>
+          <span class="badge-rating"><i class="fas fa-star"></i> 4.9</span>
+          <span class="badge-time"><i class="fas fa-clock"></i> 20 min</span>
+        </div>
+        <div class="restaurant-card-info">
+          <h3 class="restaurant-name">Tandoori Palace</h3>
+          <p class="restaurant-cuisine">Indian •Tandoori •Kebab</p>
+          <div class="restaurant-meta">
+            <span>₹800 for two</span>
+            <span>1.8 km</span>
+          </div>
+          <span class="status-badge status-open"><span class="status-dot"></span> Open</span>
+        </div>
+      </a>
+
+      <a href="menu.html" class="restaurant-card">
+        <div class="restaurant-card-image">
+          <img src="./images/Burger Junction.png" alt="Burger Junction">
+          <div class="image-overlay"></div>
+          <span class="badge-rating"><i class="fas fa-star"></i> 4.4</span>
+          <span class="badge-time"><i class="fas fa-clock"></i> 18 min</span>
+        </div>
+        <div class="restaurant-card-info">
+          <h3 class="restaurant-name">Burger Junction</h3>
+          <p class="restaurant-cuisine">Fast Food • Burgers • Fries</p>
+          <div class="restaurant-meta">
+            <span>₹350 for two</span>
+            <span>2.6 km</span>
+          </div>
+          <span class="status-badge status-open"><span class="status-dot"></span> Open</span>
+        </div>
+      </a>
+
+      <a href="menu.html" class="restaurant-card">
+        <div class="restaurant-card-image">
+          <img src="./images/Sweet Affair Desserts.png" alt="Sweet Affair Desserts">
+          <div class="image-overlay"></div>
+          <span class="badge-rating"><i class="fas fa-star"></i> 4.9</span>
+          <span class="badge-time"><i class="fas fa-clock"></i> 22 min</span>
+        </div>
+        <div class="restaurant-card-info">
+          <h3 class="restaurant-name">Sweet Affair Desserts</h3>
+          <p class="restaurant-cuisine">Desserts • Cakes • Ice Cream</p>
+          <div class="restaurant-meta">
+            <span>₹300 for two</span>
+            <span>3.0 km</span>
+          </div>
+          <span class="status-badge status-open"><span class="status-dot"></span> Open</span>
+        </div>
+      </a>
+
+      <a href="menu.html" class="restaurant-card">
+        <div class="restaurant-card-image">
+          <img src="./images/Spice Route.png" alt="Spice Route">
+          <div class="image-overlay"></div>
+          <span class="badge-rating"><i class="fas fa-star"></i> 4.3</span>
+          <span class="badge-time"><i class="fas fa-clock"></i> 28 min</span>
+        </div>
+        <div class="restaurant-card-info">
+          <h3 class="restaurant-name">Spice Route</h3>
+          <p class="restaurant-cuisine">Indian • Curry • Tandoor</p>
+          <div class="restaurant-meta">
+            <span>₹550 for two</span>
+            <span>2.9 km</span>
+          </div>
+          <span class="status-badge status-open"><span class="status-dot"></span> Open</span>
+        </div>
+      </a>
+
+      <a href="menu.html" class="restaurant-card">
+        <div class="restaurant-card-image">
+          <img src="./images/Bella Italia.png" alt="Trattoria Bella">
+          <div class="image-overlay"></div>
+          <span class="badge-rating"><i class="fas fa-star"></i> 4.7</span>
+          <span class="badge-time"><i class="fas fa-clock"></i> 32 min</span>
+        </div>
+        <div class="restaurant-card-info">
+          <h3 class="restaurant-name">Bella Italia</h3>
+          <p class="restaurant-cuisine">Italian • Risotto • Wine</p>
+          <div class="restaurant-meta">
+            <span>₹700 for two</span>
+            <span>4.5 km</span>
+          </div>
+          <span class="status-badge status-closed"><span class="status-dot"></span> Closed</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="load-more-container">
+      <button class="btn-load-more">Load More <i class="fas fa-chevron-down"></i></button>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER (same as homepage) ===== -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="logo">QuickBites<span class="logo-dot"></span></span>
+        <p>Premium food delivery from the finest restaurants. Experience luxury dining at your doorstep.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="restaurants.html">Restaurants</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="#offers">Offers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          <div class="contact-item"><i class="fas fa-envelope"></i><span>hello@quickbites.com</span></div>
+          <div class="contact-item"><i class="fas fa-phone"></i><span>+91 98765 43210</span></div>
+          <div class="contact-item"><i class="fas fa-location-dot"></i><span>Mumbai, India</span></div>
+        </div>
+        <div class="footer-newsletter" style="margin-top: 25px;">
+          <h4>Newsletter</h4>
+          <form class="newsletter-form" action="NewsletterServlet" method="post">
+            <input type="email" name="email" class="newsletter-input" placeholder="Your email..." required>
+            <button type="submit" class="btn-newsletter">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 QuickBites. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

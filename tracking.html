@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickBites - Order Tracking</title>
+  <meta name="description" content="Track your QuickBites order in real-time.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/tracking.css">
+</head>
+<body style="overflow: hidden;">
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loader-logo">QuickBites</div>
+    <div class="loader-bar-container"><div class="loader-bar"></div></div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div id="custom-cursor-dot"></div>
+  <div id="custom-cursor-ring"></div>
+
+  <!-- Navbar -->
+  <header class="navbar-wrapper">
+    <nav class="navbar">
+      <a href="index.html" class="logo">QuickBites<span class="logo-dot"></span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="restaurants.html">Restaurants</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="index.html#offers">Offers</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="search-container">
+          <input type="text" class="search-input" placeholder="Search...">
+          <button class="search-btn nav-action-btn"><i class="fas fa-search"></i></button>
+        </div>
+        <a href="cart.html" class="nav-action-btn cart-icon-wrapper">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" style="display:none;">0</span>
+        </a>
+        <button class="btn-signin">Sign In</button>
+        <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <div class="drawer-header">
+      <span class="logo">QuickBites</span>
+      <button class="drawer-close"><i class="fas fa-xmark"></i></button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="restaurants.html">Restaurants</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="index.html#offers">Offers</a></li>
+    </ul>
+    <div class="mobile-nav-actions">
+      <a href="cart.html" class="nav-action-btn"><i class="fas fa-shopping-bag"></i> Cart</a>
+      <button class="btn-signin" id="drawer-signin">Sign In</button>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main class="tracking-page">
+
+    <!-- Order Info Banner -->
+    <section class="order-info-banner reveal">
+      <div class="order-info-card">
+        <div class="order-info-header">
+          <div>
+            <span class="order-label">Order ID</span>
+            <h2 class="order-id" id="order-id">#QB-00000</h2>
+          </div>
+          <div class="order-eta">
+            <span class="eta-label">Estimated Arrival</span>
+            <div class="eta-countdown" id="eta-countdown">
+              <i class="fas fa-clock"></i>
+              <span id="countdown-timer">20:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="order-restaurant" id="order-restaurant">
+          <i class="fas fa-store"></i>
+          <span>Loading...</span>
+        </div>
+        <a href="#" class="need-help"><i class="fas fa-headset"></i> Need Help?</a>
+      </div>
+    </section>
+
+    <!-- Tracking Timeline -->
+    <section class="tracking-section reveal">
+      <h3 class="tracking-title shimmer-text">Live Order Status</h3>
+
+      <div class="timeline" id="tracking-timeline">
+        <!-- Step 1 -->
+        <div class="timeline-step completed" data-step="1">
+          <div class="step-connector"><div class="connector-fill"></div></div>
+          <div class="step-icon-wrapper">
+            <div class="step-icon"><i class="fas fa-check"></i></div>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content">
+            <h4 class="step-title">Order Confirmed</h4>
+            <p class="step-desc">Your order has been received</p>
+            <span class="step-time" id="time-1">--:--</span>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="timeline-step" data-step="2">
+          <div class="step-connector"><div class="connector-fill"></div></div>
+          <div class="step-icon-wrapper">
+            <div class="step-icon"><i class="fas fa-utensils"></i></div>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content">
+            <h4 class="step-title">Preparing Your Food</h4>
+            <p class="step-desc">Chef is working on your order</p>
+            <span class="step-time" id="time-2">--:--</span>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="timeline-step" data-step="3">
+          <div class="step-connector"><div class="connector-fill"></div></div>
+          <div class="step-icon-wrapper">
+            <div class="step-icon"><i class="fas fa-box"></i></div>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content">
+            <h4 class="step-title">Ready for Pickup</h4>
+            <p class="step-desc">Your order is packed and ready</p>
+            <span class="step-time" id="time-3">--:--</span>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="timeline-step" data-step="4">
+          <div class="step-connector"><div class="connector-fill"></div></div>
+          <div class="step-icon-wrapper">
+            <div class="step-icon"><i class="fas fa-motorcycle"></i></div>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content">
+            <h4 class="step-title">Out for Delivery</h4>
+            <p class="step-desc">Rider is heading your way</p>
+            <span class="step-time" id="time-4">--:--</span>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="timeline-step" data-step="5">
+          <div class="step-connector"><div class="connector-fill"></div></div>
+          <div class="step-icon-wrapper">
+            <div class="step-icon"><i class="fas fa-party-horn"></i></div>
+            <div class="step-pulse"></div>
+          </div>
+          <div class="step-content">
+            <h4 class="step-title">Delivered</h4>
+            <p class="step-desc">Enjoy your meal!</p>
+            <span class="step-time" id="time-5">--:--</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Person -->
+    <section class="rider-section reveal">
+      <div class="rider-card">
+        <div class="rider-avatar">🧑‍💼</div>
+        <div class="rider-info">
+          <h4 class="rider-name">Rahul Sharma</h4>
+          <div class="rider-rating"><i class="fas fa-star"></i> 4.8</div>
+          <span class="rider-vehicle"><i class="fas fa-motorcycle"></i> Bike</span>
+        </div>
+        <div class="rider-actions">
+          <button class="rider-btn" onclick="showNotification('Calling rider...')"><i class="fas fa-phone"></i> Call</button>
+          <button class="rider-btn" onclick="showNotification('Opening chat...')"><i class="fas fa-comment"></i> Message</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Order Details (Expandable) -->
+    <section class="order-details-section reveal">
+      <div class="order-details-card">
+        <div class="order-details-toggle" id="toggle-order-details">
+          <div>
+            <i class="fas fa-box"></i>
+            <span class="order-details-summary" id="order-summary-text">Order Details</span>
+          </div>
+          <i class="fas fa-chevron-down toggle-chevron"></i>
+        </div>
+        <div class="order-details-content" id="order-details-content">
+          <div class="order-items-list" id="order-items-list">
+            <!-- JS renders items -->
+          </div>
+          <div class="order-bill" id="order-bill">
+            <!-- JS renders bill -->
+          </div>
+          <div class="order-payment" id="order-payment">
+            <!-- JS renders payment info -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Post-Delivery Review (hidden until delivered) -->
+    <section class="review-section" id="review-section" style="display: none;">
+      <div class="review-card reveal">
+        <div class="review-header">
+          <span class="review-emoji">🎉</span>
+          <h3>Your order has been delivered!</h3>
+          <p>We hope you enjoyed your meal.</p>
+        </div>
+
+        <div class="rating-group">
+          <label>Rate your food</label>
+          <div class="star-rating" data-type="food">
+            <i class="fas fa-star" data-value="1"></i>
+            <i class="fas fa-star" data-value="2"></i>
+            <i class="fas fa-star" data-value="3"></i>
+            <i class="fas fa-star" data-value="4"></i>
+            <i class="fas fa-star" data-value="5"></i>
+          </div>
+        </div>
+
+        <div class="rating-group">
+          <label>Rate delivery</label>
+          <div class="star-rating" data-type="delivery">
+            <i class="fas fa-star" data-value="1"></i>
+            <i class="fas fa-star" data-value="2"></i>
+            <i class="fas fa-star" data-value="3"></i>
+            <i class="fas fa-star" data-value="4"></i>
+            <i class="fas fa-star" data-value="5"></i>
+          </div>
+        </div>
+
+        <textarea class="review-textarea" placeholder="Share your experience (optional)..."></textarea>
+
+        <button class="btn-submit-review" onclick="showNotification('Thank you for your review! ⭐')">Submit Review</button>
+        <a href="menu.html" class="btn-order-again">Order Again →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="logo">QuickBites<span class="logo-dot"></span></span>
+        <p>Premium food delivery from the finest restaurants. Experience luxury dining at your doorstep.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="restaurants.html">Restaurants</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="index.html#offers">Offers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <ul class="footer-links">
+          <li><a href="#">FAQ</a></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          <div class="contact-item"><i class="fas fa-envelope"></i><span>hello@quickbites.com</span></div>
+          <div class="contact-item"><i class="fas fa-phone"></i><span>+91 98765 43210</span></div>
+          <div class="contact-item"><i class="fas fa-location-dot"></i><span>Mumbai, India</span></div>
+        </div>
+        <div class="footer-newsletter" style="margin-top:25px;">
+          <h4>Newsletter</h4>
+          <form class="newsletter-form" onsubmit="event.preventDefault(); showNotification('Subscribed successfully!');">
+            <input type="email" class="newsletter-input" placeholder="Your email...">
+            <button type="submit" class="btn-newsletter">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 QuickBites. All rights reserved.</span>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div class="modal-overlay" id="auth-modal-overlay">
+    <div class="auth-modal">
+      <button class="modal-close"><i class="fas fa-xmark"></i></button>
+      <div class="modal-logo"><span class="logo">QuickBites</span></div>
+      <div class="modal-views">
+        <div class="modal-view login-view active">
+          <h3>Welcome Back</h3>
+          <p class="subtitle">Sign in to your account</p>
+          <form>
+            <div class="form-group"><input type="email" class="form-input" placeholder="Email address" required></div>
+            <div class="form-group">
+              <input type="password" class="form-input" placeholder="Password" required>
+              <button type="button" class="password-toggle"><i class="fas fa-eye"></i></button>
+            </div>
+            <div class="form-options">
+              <label class="checkbox-container"><input type="checkbox"><span class="checkmark"></span>Remember me</label>
+              <a href="#" class="forgot-password">Forgot Password?</a>
+            </div>
+            <button type="submit" class="btn-auth-submit">Sign In</button>
+          </form>
+          <div class="auth-divider">or continue with</div>
+          <div class="social-auth">
+            <button class="social-btn"><i class="fab fa-google"></i></button>
+            <button class="social-btn"><i class="fab fa-facebook-f"></i></button>
+            <button class="social-btn"><i class="fab fa-apple"></i></button>
+          </div>
+          <p class="auth-toggle">Don't have an account? <a href="#" class="auth-toggle-link" data-action="signup">Sign Up</a></p>
+        </div>
+        <div class="modal-view signup-view">
+          <h3>Create Account</h3>
+          <p class="subtitle">Join QuickBites today</p>
+          <form>
+            <div class="form-group"><input type="text" class="form-input" placeholder="Full Name" required></div>
+            <div class="form-group"><input type="email" class="form-input" placeholder="Email address" required></div>
+            <div class="form-group"><input type="tel" class="form-input" placeholder="Phone Number"></div>
+            <div class="form-group">
+              <input type="password" class="form-input" placeholder="Password" required>
+              <button type="button" class="password-toggle"><i class="fas fa-eye"></i></button>
+            </div>
+            <div class="form-group"><input type="password" class="form-input" placeholder="Confirm Password" required></div>
+            <button type="submit" class="btn-auth-submit">Create Account</button>
+          </form>
+          <p class="auth-toggle">Already have an account? <a href="#" class="auth-toggle-link" data-action="login">Sign In</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll to Top -->
+  <button id="scroll-to-top"><i class="fas fa-chevron-up"></i></button>
+
+  <!-- Scripts -->
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>
